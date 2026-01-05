@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | CodeBase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f3f4f6; 
+            color: #1f2937; 
+            overflow: hidden;
+        }
+        .soul-title { font-family: 'Cinzel', serif; }
+        
+        /* Light Glassmorphism */
+        .glass-box { 
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(30px); 
+            border: 1px solid rgba(0, 0, 0, 0.05); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Subtle Green Glow for Admin */
+        .blur-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0) 70%);
+            filter: blur(120px);
+            z-index: -1;
+        }
+
+        .input-style {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1f2937;
+            transition: all 0.3s ease;
+        }
+        .input-style:focus {
+            border-color: #22c55e;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center">
+
+    <div class="blur-orb -top-20 -right-20"></div>
+    <div class="blur-orb bottom-0 left-0 opacity-50"></div>
+
+    <div class="glass-box w-full max-w-md p-10 md:p-12 rounded-[3.5rem] text-center border-t-4 border-green-600 relative z-10">
+        
+        <header class="mb-10">
+            <div class="soul-title text-green-600 text-[10px] font-bold tracking-[0.4em] mb-4 uppercase">Administrative Node</div>
+            <h2 class="soul-title text-3xl font-bold text-gray-900">Code<span class="text-green-600">Base</span></h2>
+            <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest font-semibold">System Oversight • Management</p>
+        </header>
+
+        <form onsubmit="event.preventDefault(); doAdminLogin();" class="space-y-6 text-left">
+            <div>
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 ml-1">Admin Credential</label>
+                <input type="text" id="adminID" placeholder="Admin Username" required
+                    class="input-style w-full p-4 rounded-2xl mt-2 outline-none">
+            </div>
+
+            <div>
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 ml-1">Master Access Key</label>
+                <input type="password" id="adminPass" placeholder="••••••••" required
+                    class="input-style w-full p-4 rounded-2xl mt-2 outline-none">
+            </div>
+
+            <div class="pt-4">
+                <button type="submit"
+                    class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold hover:bg-green-700 hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-green-200 uppercase tracking-widest text-xs">
+                    Access Admin Panel
+                </button>
+            </div>
+        </form>
+
+        <footer class="mt-10 text-[10px] text-gray-500 uppercase tracking-widest flex justify-center space-x-4 font-bold">
+            <a href="home.html" class="hover:text-green-600 transition">Return Home</a>
+            <span>|</span>
+            <a href="#" class="hover:text-green-600 transition">Emergency Recovery</a>
+        </footer>
+    </div>
+
+    <script>
+        function doAdminLogin() {
+            const user = document.getElementById('adminID').value;
+            const pass = document.getElementById('adminPass').value;
+            
+            // Simulation for Admin Login
+            if(user === "admin" && pass === "admin123") {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userRole', 'admin');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                alert("Access Denied: Invalid Administrative Credentials.");
+            }
+        }
+    </script>
+</body>
+</html>

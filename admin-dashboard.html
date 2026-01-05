@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CodeBase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        .soul-title { font-family: 'Cinzel', serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
+        
+        #deptModal { transition: opacity 0.3s ease, visibility 0.3s; }
+        .modal-content { transform: scale(0.95); transition: transform 0.3s ease; }
+        #deptModal.active { opacity: 1; visibility: visible; }
+        #deptModal.active .modal-content { transform: scale(1); }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <div id="deptModal" class="fixed inset-0 z-[100] flex items-center justify-center invisible opacity-0 bg-slate-900/40 backdrop-blur-sm px-6">
+        <div class="modal-content glass w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border-t-4 border-green-600">
+            <h3 class="soul-title text-xl font-bold mb-2">Assign Faculty</h3>
+            
+            <div class="mb-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Selected Grievance</p>
+                <p id="targetID" class="text-sm font-bold text-green-600">#GRV-0000</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">Select Department</label>
+                    <select id="deptSelect" onchange="updateFacultyList()" class="w-full p-4 rounded-2xl mt-2 bg-white border border-gray-100 outline-none focus:ring-2 focus:ring-green-500 transition text-sm font-semibold">
+                        <option value="">-- Choose Dept --</option>
+                        <option value="Security">Security</option>
+                        <option value="Sweeper">Sweeper / Janitorial</option>
+                        <option value="Health">Health Center</option>
+                        <option value="Rector">Rector Office</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">Responsible Faculty</label>
+                    <select id="facultySelect" class="w-full p-4 rounded-2xl mt-2 bg-white border border-gray-100 outline-none focus:ring-2 focus:ring-green-500 transition text-sm font-semibold">
+                        <option value="">Select Department First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-8">
+                <button onclick="closeModal()" class="flex-1 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest hover:bg-gray-100 rounded-2xl transition">Cancel</button>
+                <button onclick="processAssignment()" class="flex-1 py-4 bg-green-600 text-white rounded-2xl text-xs font-bold uppercase tracking-widest hover:bg-green-700 transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="glass sticky top-0 z-50 px-8 py-4 flex justify-between items-center border-b">
+        <div class="soul-title text-xl font-bold tracking-widest text-green-600">CODEBASE <span class="text-gray-400 text-sm font-sans tracking-normal ml-2">| ADMIN PANEL</span></div>
+        <button onclick="location.href='home.html'" class="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-xs font-bold uppercase hover:bg-red-100 transition">Logout</button>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-8 py-10">
+        <div class="glass rounded-[2rem] overflow-hidden card-shadow">
+            <div class="p-8 border-b border-gray-100">
+                <h2 class="soul-title text-xl font-bold text-slate-800">Grievance Assignment Queue</h2>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50/50 text-[10px] uppercase tracking-widest text-gray-400">
+                            <th class="px-8 py-4">ID</th>
+                            <th class="px-8 py-4">Student</th>
+                            <th class="px-8 py-4">Assigned Dept</th>
+                            <th class="px-8 py-4">Assigned Faculty</th>
+                            <th class="px-8 py-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-gray-50">
+                            <td class="px-8 py-6 font-mono font-bold text-blue-600">#GRV-8821</td>
+                            <td class="px-8 py-6 font-bold">Rahul Sharma</td>
+                            <td class="px-8 py-6"><span class="bg-slate-100 px-3 py-1 rounded-lg text-xs" id="row-dept-8821">Unassigned</span></td>
+                            <td class="px-8 py-6"><span class="text-slate-400 italic" id="row-fac-8821">Waiting...</span></td>
+                            <td class="px-8 py-6"><button onclick="openModal('#GRV-8821')" class="bg-green-600 text-white px-4 py-2 rounded-xl font-bold text-xs hover:bg-green-700 transition">Assign</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const facultyData = {
+            "Security": ["Major Sandeep (Chief)", "Officer Khan", "Officer Singh"],
+            "Sweeper": ["Supervisor Ramu", "Supervisor Shanti"],
+            "Health": ["Dr. Anjali (MD)", "Dr. Vikas", "Nurse Meera"],
+            "Rector": ["Prof. Dr. Jameson (Rector)", "Prof. Verma", "Prof. Gupta"]
+        };
+
+        const modal = document.getElementById('deptModal');
+        const targetLabel = document.getElementById('targetID');
+        const deptSelect = document.getElementById('deptSelect');
+        const facultySelect = document.getElementById('facultySelect');
+
+        function openModal(id) {
+            targetLabel.innerText = id;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            deptSelect.value = "";
+            updateFacultyList();
+        }
+
+        function updateFacultyList() {
+            const selectedDept = deptSelect.value;
+            facultySelect.innerHTML = "";
+            
+            if (selectedDept && facultyData[selectedDept]) {
+                facultyData[selectedDept].forEach(fac => {
+                    let opt = document.createElement("option");
+                    opt.value = fac;
+                    opt.innerText = fac;
+                    facultySelect.appendChild(opt);
+                });
+            } else {
+                let opt = document.createElement("option");
+                opt.innerText = "Select Department First";
+                facultySelect.appendChild(opt);
+            }
+        }
+
+        function processAssignment() {
+            const id = targetLabel.innerText;
+            const dept = deptSelect.value;
+            const fac = facultySelect.value;
+
+            if(!dept || !fac) { alert("Please complete selection"); return; }
+
+            const cleanID = id.replace('#GRV-', '');
+            document.getElementById('row-dept-' + cleanID).innerText = dept;
+            document.getElementById('row-fac-' + cleanID).innerText = fac;
+            document.getElementById('row-fac-' + cleanID).classList.remove('text-slate-400', 'italic');
+            document.getElementById('row-fac-' + cleanID).classList.add('font-bold', 'text-slate-700');
+
+            alert(`Assigned ${fac} (${dept}) to ${id}`);
+            closeModal();
+        }
+    </script>
+</body>
+</html>

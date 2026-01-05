@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CODEBASE | Digital Grievance Infrastructure</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --faculty: #9333ea;
+            --admin: #16a34a;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc; 
+            color: #0f172a;
+        }
+        .soul-title {
+            font-family: 'Cinzel', serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(22, 163, 74, 0.05), transparent 40%);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen overflow-x-hidden hero-gradient">
+
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
+        <div class="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[10%] right-[-5%] w-[400px] h-[400px] bg-purple-100/30 rounded-full blur-[120px]"></div>
+    </div>
+
+    <nav class="glass sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+            <a href="home.html" class="soul-title text-2xl font-bold tracking-widest text-blue-600 flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white text-sm">C</span>
+                </div>
+                CODE<span class="text-slate-900">BASE</span>
+            </a>
+
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+                <a href="home.html" class="nav-link text-blue-600">Home</a>
+                <a href="login.html" class="nav-link hover:text-blue-600">File Grievance</a>
+                <a href="status.html" class="nav-link hover:text-blue-600">Track Status</a>
+            </div>
+
+            
+        </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-8 pt-24 pb-20 text-center">
+        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest mb-8 border border-blue-100">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            Operational • Jan 2026
+        </div>
+        <h1 class="soul-title text-5xl md:text-7xl font-bold mb-8 text-slate-900 leading-[1.1]">
+            Institutional Harmony <br/>
+            <span class="text-blue-600">Digitally Managed.</span>
+        </h1>
+        <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mb-12">
+            A transparent, secure, and efficient infrastructure for students and faculty 
+            to resolve grievances with institutional precision.
+        </p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-8 grid md:grid-cols-3 gap-8 mb-32">
+
+        <div class="glass p-10 rounded-[3rem] text-center flex flex-col justify-between">
+            <div>
+                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                </div>
+                <h2 class="soul-title text-2xl mb-4 text-slate-900">Student</h2>
+                <p class="text-slate-500 text-sm mb-8 leading-relaxed">
+                    Academic, hostel, fee, or facility concerns. Track your resolution in real-time.
+                </p>
+            </div>
+            <button onclick="location.href='login.html'" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition uppercase tracking-widest text-[10px]">
+                Student Login
+            </button>
+        </div>
+
+        <div class="glass p-10 rounded-[3rem] text-center flex flex-col justify-between border-t-4 border-purple-500">
+            <div>
+                <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                </div>
+                <h2 class="soul-title text-2xl mb-4 text-slate-900">Faculty</h2>
+                <p class="text-slate-500 text-sm mb-8 leading-relaxed">
+                    Raise department resource requests, lab issues, or administrative concerns.
+                </p>
+            </div>
+            <button onclick="location.href='loginf.html'" class="w-full bg-purple-600 text-white py-4 rounded-2xl font-bold hover:bg-purple-700 transition uppercase tracking-widest text-[10px]">
+                Faculty Login
+            </button>
+        </div>
+
+        <div class="glass p-10 rounded-[3rem] text-center flex flex-col justify-between">
+            <div>
+                <div class="w-16 h-16 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <h2 class="soul-title text-2xl mb-4 text-slate-900">Admin</h2>
+                <p class="text-slate-500 text-sm mb-8 leading-relaxed">
+                    Access high-level oversight, assign departments, and manage global resolutions.
+                </p>
+            </div>
+            <button onclick="location.href='loginpanel.html'" class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold hover:bg-green-700 transition uppercase tracking-widest text-[10px]">
+                Admin Panel
+            </button>
+        </div>
+
+    </section>
+
+    <section class="max-w-7xl mx-auto px-8 mb-32">
+        <div class="glass py-12 px-6 rounded-[3rem] grid md:grid-cols-4 gap-8 text-center bg-white/40">
+            <div>
+                <div class="text-3xl font-bold text-slate-900">2.4h</div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-2">Response Time</div>
+            </div>
+            <div class="border-l border-slate-200">
+                <div class="text-3xl font-bold text-blue-600">100%</div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-2">Secure Node</div>
+            </div>
+            <div class="border-l border-slate-200">
+                <div class="text-3xl font-bold text-slate-900">24/7</div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-2">System Uptime</div>
+            </div>
+            <div class="border-l border-slate-200">
+                <div class="text-3xl font-bold text-green-600">98%</div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-2">Resolved rate</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass py-10 text-center">
+        <div class="soul-title text-sm font-bold tracking-[0.4em] text-slate-400 mb-4">CODE<span class="text-slate-900">BASE</span> 2026</div>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Secured Grievance Management Infrastructure</p>
+    </footer>
+
+</body>
+</html>

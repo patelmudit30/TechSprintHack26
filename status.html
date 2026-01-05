@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Status | CODEBASE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .soul-title { font-family: 'Cinzel', serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .step-active { background: #2563eb; ring: 4px solid #dbeafe; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="glass sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="student-dashboard.html" class="soul-title text-xl font-bold tracking-widest text-blue-600">
+                CODE<span class="text-slate-900">BASE</span>
+            </a>
+            <button onclick="location.href='student-dashboard.html'" class="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-blue-600 transition">
+                ← Back to Dashboard
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <header class="mb-12">
+            <h1 class="soul-title text-3xl font-bold text-slate-900">Grievance Status</h1>
+            <p class="text-slate-500 text-sm mt-2">Real-time tracking for Complaint <span class="font-mono font-bold text-blue-600">#GRV-8821</span></p>
+        </header>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            
+            <div class="md:col-span-2 space-y-8">
+                <div class="glass p-8 rounded-[2rem] relative overflow-hidden">
+                    <div class="timeline-line ml-[2px]"></div>
+                    
+                    <div class="relative flex gap-6 mb-10">
+                        <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center z-10 shrink-0 shadow-lg shadow-green-100">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Complaint Submitted</h4>
+                            <p class="text-xs text-slate-500 mt-1">Jan 04, 2026 • 10:30 AM</p>
+                            <p class="text-sm text-slate-600 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                Your grievance regarding "Hostel Water Supply" has been logged into the system.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-6 mb-10">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center z-10 shrink-0 shadow-lg shadow-blue-100">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Admin Reviewed</h4>
+                            <p class="text-xs text-slate-500 mt-1">Jan 05, 2026 • 02:15 PM</p>
+                            <p class="text-sm text-slate-600 mt-2">The Central Admin has verified the details and initiated department routing.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-6 mb-10">
+                        <div class="w-10 h-10 rounded-full bg-white border-4 border-blue-600 flex items-center justify-center z-10 shrink-0 animate-pulse">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-blue-600">Department Processing</h4>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-blue-400 mt-1">Current Status</p>
+                            <p class="text-sm text-slate-600 mt-2 italic">Assigned to: Maintenance & Estate Office</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-6 opacity-40">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center z-10 shrink-0"></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Resolution & Closure</h4>
+                            <p class="text-xs text-slate-500 mt-1">Estimated: 48 Hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="glass p-6 rounded-3xl">
+                    <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Complaint Details</h5>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase">Category</label>
+                            <span class="text-sm font-bold text-slate-700">Hostel Maintenance</span>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase">Priority</label>
+                            <span class="px-2 py-0.5 bg-red-50 text-red-600 text-[10px] font-bold rounded-md">High</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-3xl border-l-4 border-blue-600">
+                    <p class="text-xs text-slate-500 leading-relaxed italic">
+                        "If you have additional evidence or the issue escalates, please use the Support Node."
+                    </p>
+                </div>
+                
+                <button class="w-full py-4 rounded-2xl bg-slate-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-slate-800 transition">
+                    Request Call Back
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-10 text-gray-400 text-[10px] uppercase tracking-[0.3em]">
+        CODEBASE Infrastructure • Automated Tracking Enabled
+    </footer>
+
+</body>
+</html>

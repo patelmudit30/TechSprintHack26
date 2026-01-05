@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard | CODEBASE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .soul-title { font-family: 'Cinzel', serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.4); }
+        .purple-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.08) 0%, transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: #9333ea;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+    <div class="purple-orb -top-20 -right-20"></div>
+    <div class="purple-orb bottom-0 -left-20 opacity-50"></div>
+
+    <nav class="glass sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+            <a href="home.html" class="soul-title text-xl font-bold tracking-widest text-purple-600">
+                CODE<span class="text-slate-900">BASE</span>
+            </a>
+            <div class="flex items-center space-x-6">
+                <div class="text-right hidden md:block">
+                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400">Department Head</p>
+                    <p class="text-xs font-bold text-slate-700">Prof. Dr. Jameson</p>
+                </div>
+                <button onclick="location.href='home.html'" class="bg-red-50 text-red-600 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-red-100 transition">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        
+        <header class="mb-12">
+            <div class="inline-flex items-center gap-2 bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 border border-purple-100">
+                Academic Node Active
+            </div>
+            <h1 class="soul-title text-4xl font-bold text-slate-900">Faculty <span class="text-purple-600">Console</span></h1>
+            <p class="text-slate-500 mt-2 text-sm">Submit resource requirements or track departmental infrastructure grievances.</p>
+        </header>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            
+            <div onclick="location.href='complaint.html'" class="glass p-10 rounded-[3rem] action-card transition-all cursor-pointer group">
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                </div>
+                <h3 class="soul-title text-xl font-bold mb-2">New Request</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-6">File issues regarding Lab equipment, Classroom tech, or Office resources.</p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-600">Open Node →</span>
+            </div>
+
+            <div onclick="location.href='status.html'" class="glass p-10 rounded-[3rem] action-card transition-all cursor-pointer group">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                </div>
+                <h3 class="soul-title text-xl font-bold mb-2">Track Node</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-6">Monitor real-time progress of your submitted departmental tickets.</p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600">View Logs →</span>
+            </div>
+
+            <div class="glass p-10 rounded-[3rem] border-dashed border-2 border-slate-200 flex flex-col items-center justify-center text-center opacity-70">
+                <div class="text-slate-300 mb-4">
+                    <svg class="w-10 h-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Dept. Collaboration<br/>Feature Pending</p>
+            </div>
+        </div>
+
+        <div class="glass rounded-[2.5rem] overflow-hidden">
+            <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-white/40">
+                <h2 class="soul-title text-lg font-bold">Recent Submissions</h2>
+                <span class="text-[9px] font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full uppercase">Unit: CS-Lab-A</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50/50 text-[10px] uppercase font-bold text-slate-400">
+                        <tr>
+                            <th class="px-8 py-4">Request ID</th>
+                            <th class="px-8 py-4">Resource</th>
+                            <th class="px-8 py-4">Severity</th>
+                            <th class="px-8 py-4">Resolution Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                            <td class="px-8 py-6 font-mono font-bold text-purple-600">#REQ-1024</td>
+                            <td class="px-8 py-6 font-bold text-slate-700">Server Rack Cooling Fault</td>
+                            <td class="px-8 py-6"><span class="text-red-500 font-bold">Critical</span></td>
+                            <td class="px-8 py-6">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-[10px] font-bold uppercase tracking-tighter">In Review</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                            <td class="px-8 py-6 font-mono font-bold text-purple-600">#REQ-1019</td>
+                            <td class="px-8 py-6 font-bold text-slate-700">Projector Bulb Replacement</td>
+                            <td class="px-8 py-6"><span class="text-blue-500 font-bold">Medium</span></td>
+                            <td class="px-8 py-6">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase tracking-tighter">Resolved</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-12 text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">
+        CODEBASE Infrastructure • Automated Faculty Gateway
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login | CODEBASE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f3f4f6; 
+            color: #1f2937; 
+            overflow: hidden;
+        }
+        .soul-title { font-family: 'Cinzel', serif; }
+        
+        /* Premium Light Glassmorphism */
+        .glass-box { 
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(30px); 
+            border: 1px solid rgba(0, 0, 0, 0.05); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Subtle Purple Glow for Faculty */
+        .blur-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, rgba(147, 51, 234, 0) 70%);
+            filter: blur(120px);
+            z-index: -1;
+        }
+
+        /* Modern input styling */
+        .input-style {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1f2937;
+            transition: all 0.3s ease;
+        }
+        .input-style:focus {
+            border-color: #9333ea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.1);
+        }
+        .input-style::placeholder {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center">
+
+    <div class="blur-orb -top-20 -left-20"></div>
+    <div class="blur-orb bottom-0 right-0 opacity-50"></div>
+
+    <div class="glass-box w-full max-w-md p-10 md:p-12 rounded-[3.5rem] text-center border-t-4 border-purple-600 relative z-10">
+        
+        <header class="mb-10">
+            <div class="soul-title text-purple-600 text-[10px] font-bold tracking-[0.4em] mb-4 uppercase">Academic Node</div>
+            <h2 class="soul-title text-3xl font-bold text-gray-900">Code<span class="text-purple-600">Base</span></h2>
+            <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest font-semibold">Faculty Credential Gateway</p>
+        </header>
+
+        <div class="space-y-6 text-left">
+            <div>
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 ml-1">Staff ID / Email</label>
+                <input type="text" id="username" placeholder="e.g. jameson.cs@college.edu" 
+                    class="input-style w-full p-4 rounded-2xl mt-2 outline-none">
+            </div>
+
+            <div>
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 ml-1">Access Key</label>
+                <input type="password" id="password" placeholder="••••••••" 
+                    class="input-style w-full p-4 rounded-2xl mt-2 outline-none">
+            </div>
+
+            <div class="pt-4">
+                <button onclick="doLogin()" 
+                    class="w-full bg-purple-600 text-white py-4 rounded-2xl font-bold hover:bg-purple-700 hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-purple-200 uppercase tracking-widest text-xs">
+                    Authorize Access
+                </button>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-[10px] text-gray-500 uppercase tracking-widest flex justify-center space-x-4 font-bold">
+            <a href="home.html" class="hover:text-purple-600 transition">Cancel</a>
+            <span>|</span>
+            <a href="#" class="hover:text-purple-600 transition">IT Support</a>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Simulation logic to route to Faculty Dashboard
+         */
+        function doLogin() {
+            const user = document.getElementById('username').value;
+            
+            if(!user) {
+                alert("Please enter your Academic ID.");
+                return;
+            }
+
+            // Set session flags
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userRole', 'faculty');
+
+            // Redirect to Faculty Dashboard
+            window.location.href = 'faculty-dashboard.html';
+        }
+    </script>
+</body>
+</html>
